@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅迹 · AI 旅游攻略</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">旅迹<span class="logo-sub">AI 旅游攻略</span></div>
+    <nav class="mode-tabs">
+      <button id="tabForm" class="mode-tab active" type="button">快速规划</button>
+      <button id="tabChat" class="mode-tab" type="button">对话规划</button>
+    </nav>
+    <button id="historyBtn" class="ghost-btn" type="button">历史记录</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ========== 表单视图 ========== -->
+  <section id="view-form">
+    <div class="hero">
+      <h1>一次说清,生成你的专属旅行攻略</h1>
+      <p>全网检索 · 真实票价 · 大模型综合,约 2-5 分钟出稿</p>
+    </div>
+
+    <form id="planForm" class="card form-card" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="departure">出发地</label>
+          <input id="departure" type="text" placeholder="如:上海" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="returnTo">返回地</label>
+          <input id="returnTo" type="text" placeholder="如:上海" autocomplete="off" disabled>
+          <label class="check-line">
+            <input id="sameReturn" type="checkbox" checked> 同出发地
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>目的地<small>可多个,回车添加</small></label>
+        <div id="destTags" class="tag-input">
+          <input id="destInput" type="text" placeholder="如:杭州,回车后再加苏州" autocomplete="off">
+        </div>
+        <div class="field-err" id="destErr" hidden>至少添加 1 个目的地</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="budget">总预算(元)</label>
+          <input id="budget" type="number" min="1" placeholder="如:3000">
+          <div class="chips" id="budgetChips">
+            <button type="button" data-v="2000" aria-pressed="false">2000</button>
+            <button type="button" data-v="3000" aria-pressed="false">3000</button>
+            <button type="button" data-v="5000" aria-pressed="false">5000</button>
+            <button type="button" data-v="10000" aria-pressed="false">10000</button>
+          </div>
+          <div class="field-err" id="budgetErr" hidden>请填写预算</div>
+        </div>
+        <div class="field">
+          <label for="days">游玩天数</label>
+          <input id="days" type="number" min="1" max="30" placeholder="如:3">
+          <div class="chips" id="dayChips">
+            <button type="button" data-v="2" aria-pressed="false">2 天</button>
+            <button type="button" data-v="3" aria-pressed="false">3 天</button>
+            <button type="button" data-v="5" aria-pressed="false">5 天</button>
+            <button type="button" data-v="7" aria-pressed="false">7 天</button>
+          </div>
+          <div class="field-err" id="daysErr" hidden>请填写天数</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="travelers">出游人数</label>
+          <input id="travelers" type="number" min="1" max="30" placeholder="如:2">
+          <div class="chips" id="travelerChips">
+            <button type="button" data-v="1" aria-pressed="false">1 人</button>
+            <button type="button" data-v="2" aria-pressed="false">2 人</button>
+            <button type="button" data-v="4" aria-pressed="false">4 人</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>出游类型<small>可选,再点一次取消</small></label>
+          <div class="chips" id="tripTypeChips">
+            <button type="button" aria-pressed="false">独自</button>
+            <button type="button" aria-pressed="false">情侣</button>
+            <button type="button" aria-pressed="false">亲子</button>
+            <button type="button" aria-pressed="false">带老人</button>
+            <button type="button" aria-pressed="false">朋友</button>
+            <button type="button" aria-pressed="false">团建</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>个人偏好<small>可多选,也可自己补充</small></label>
+        <div class="chips chips-multi" id="prefChips">
+          <button type="button" aria-pressed="false">美食</button>
+          <button type="button" aria-pressed="false">自然风光</button>
+          <button type="button" aria-pressed="false">人文历史</button>
+          <button type="button" aria-pressed="false">亲子</button>
+          <button type="button" aria-pressed="false">摄影</button>
+          <button type="button" aria-pressed="false">穷游</button>
+          <button type="button" aria-pressed="false">购物</button>
+          <button type="button" aria-pressed="false">休闲度假</button>
+        </div>
+        <input id="prefText" type="text" placeholder="补充偏好,如:想早起看日出(可留空)" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="startDate">出行日期<small>可选,用于查真实票价</small></label>
+        <input id="startDate" type="date">
+      </div>
+
+      <div class="field-err" id="depErr" hidden>请填写出发地</div>
+      <button type="submit" class="primary-btn" id="submitBtn">生成攻略</button>
+      <button type="button" class="ghost-btn retry-btn" id="retryBtn" hidden>上次生成失败,点击重试</button>
+    </form>
+  </section>
+
+  <!-- ========== 对话规划视图 ========== -->
+  <section id="view-chat" hidden>
+    <div class="card chat-card">
+      <div class="chat-slots" id="chatSlots">已确认:—</div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-bar">
+        <input id="chatInput" type="text" placeholder="输入你的回答,Enter 发送" autocomplete="off">
+        <button id="chatSend" class="primary-btn" type="button">发送</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 进度视图 ========== -->
+  <section id="view-progress" hidden>
+    <div class="card progress-card">
+      <div class="progress-head">
+        <h2>正在生成攻略</h2>
+        <span class="elapsed" id="elapsed">00:00</span>
+      </div>
+      <ol class="steps" id="steps">
+        <li data-step="queries"><i></i>生成检索查询</li>
+        <li data-step="search"><i></i>全网检索与票价查询</li>
+        <li data-step="llm"><i></i>大模型综合生成</li>
+        <li data-step="done"><i></i>完成</li>
+      </ol>
+      <div class="feed-title">实时来源 <span id="feedCount"></span></div>
+      <ul class="source-feed" id="sourceFeed"></ul>
+      <div class="wait-hint" id="waitHint" hidden></div>
+      <button id="cancelBtn" class="ghost-btn" type="button">取消生成</button>
+    </div>
+  </section>
+
+  <!-- ========== 结果视图 ========== -->
+  <section id="view-result" hidden>
+    <div class="result-actions no-print">
+      <button id="copyMdBtn" class="ghost-btn" type="button">复制 Markdown</button>
+      <button id="dlMdBtn" class="ghost-btn" type="button">下载 .md</button>
+      <button id="dlJsonBtn" class="ghost-btn" type="button">下载 .json</button>
+      <button id="againBtn" class="primary-btn" type="button">再生成一次</button>
+    </div>
+
+    <div class="card" id="summaryCard"></div>
+
+    <div class="card">
+      <h3 class="card-title">预算拆分</h3>
+      <div class="budget-wrap">
+        <div id="budgetDonut"></div>
+        <div class="budget-side">
+          <ul id="budgetLegend" class="budget-legend"></ul>
+          <div id="budgetTotal" class="budget-total"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="mapCard" hidden>
+      <h3 class="card-title">路线地图</h3>
+      <div id="routeMap"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">每日行程</h3>
+      <div id="itinerary"></div>
+    </div>
+
+    <div class="card" id="tipsCard"></div>
+
+    <div class="card">
+      <h3 class="card-title">参考来源</h3>
+      <div id="sources"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 历史记录抽屉 -->
+<aside id="historyPanel" class="history-panel" hidden>
+  <div class="history-head">
+    <strong>历史记录</strong>
+    <span>
+      <button id="historyClear" class="link-btn" type="button">清空</button>
+      <button id="historyClose" class="link-btn" type="button">关闭</button>
+    </span>
+  </div>
+  <ul id="historyList" class="history-list"></ul>
+</aside>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
