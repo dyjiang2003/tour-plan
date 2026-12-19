@@ -1,0 +1,72 @@
+{
+  "schema": "physics-scenes-v1",
+  "batch": "修订三题",
+  "answers": [
+    {
+      "id": "R01",
+      "scene_contract": {
+        "target_quantity": "Ratio T/T0 of the period T of the lowest nonzero acoustic resonance of the fixed straight pipe in the laboratory frame at v/c = 1/2 to the corresponding period T0 with the air at rest and the same sound speed c.",
+        "system_boundary": "The fixed straight open-ended pipe and the air column inside it form the acoustic system; the wind tunnel maintaining the through-flow is the environment, and the still-air case is a comparison configuration; use the pipe-fixed laboratory frame with x along the pipe.",
+        "state_and_interactions": "Air flows uniformly through the pipe in the +x direction at speed v with v/c = 1/2; small plane sound waves travel at speed c relative to the air in either direction; the pipe ends are open and fixed, and the acoustic pressure perturbation vanishes at both ends; in the laboratory frame the lowest nonzero resonance has period T.",
+        "constraints_and_independent_components": "Pipe length l and both fixed open ends define the resonant cavity; the mean flow is uniform along +x with v/c = 1/2; the sound speed relative to the air is c in both directions; the lowest nonzero acoustic mode is selected; T0 is the corresponding period at v = 0 with the same c; no additional modes or independent free parameters are specified.",
+        "stages_and_transitions": "No staged process or transition; steady-state harmonic acoustic resonance of the pipe.",
+        "assumptions_and_approximations": "Rigid stationary straight pipe; small-amplitude plane waves in a uniform steady mean flow; pressure perturbation vanishes at both fixed open ends; neglect dissipation and end corrections; one-dimensional acoustics along x in the laboratory frame."
+      },
+      "basis": {
+        "target_quantity": "explicit",
+        "system_boundary": "mixed",
+        "state_and_interactions": "mixed",
+        "constraints_and_independent_components": "mixed",
+        "stages_and_transitions": "na",
+        "assumptions_and_approximations": "mixed"
+      },
+      "state": "clear",
+      "note": "明示：直管长 l、两端开口并固定、x 沿管轴、空气在 +x 方向以均匀速度 v 穿过管内、v/c=1/2、小平面声波相对空气双向速度为 c、两端声压扰动为零、忽略耗散与端部修正、实验室系最低非零声学共振周期 T 与静止空气同声速参考周期 T0、求 T/T0。推断：管内空气柱与管构成声学系统，风洞流动环境与静止空气参考为环境；平均流定常，所求为最低非零模态。假设：管壁刚性固定、平均流均匀、小振幅平面波、开放固定端为声压释放边界、管内按沿 x 的一维声学模型处理。"
+    },
+    {
+      "id": "R02",
+      "scene_contract": {
+        "target_quantity": "Signed local power p(θ) per unit area that the T2 thermostat must supply to the cavity-facing surface of the outer cylinder at point P to balance radiation exchanged with the vacuum cavity, with p > 0 for heat supplied to the wall and p < 0 for heat removed.",
+        "system_boundary": "The inner cylinder at T1, the outer cylinder at T2, and the vacuum cavity between their facing surfaces form the radiative system; the T2 thermostat and the excluded exterior are the environment; use the two-dimensional cross-sectional frame with O at the outer center and C at the inner center.",
+        "state_and_interactions": "Infinite-length parallel cylinders have axis separation b, inner-cylinder outer radius r, and outer-cylinder inner radius R, with r < b < R and r + b < R; the facing surfaces are opaque diffuse black bodies held at uniform temperatures T1 and T2 and exchange thermal radiation across the vacuum with Stefan-Boltzmann constant σ; point P lies on the cavity-facing outer surface at angle θ measured from OC to OP.",
+        "constraints_and_independent_components": "The geometry satisfies r < b < R and r + b < R; the cylinders are infinitely long; P is on the cavity-facing inner surface of the outer wall; θ is the angle from OC to OP; T1 and T2 are fixed and uniform on their facing surfaces; no radiation shield exists on either side of the outer wall; lateral conduction and exterior exchange are neglected; r, R, b, T1, T2 and θ specify the local problem, while axial position is symmetry-redundant.",
+        "stages_and_transitions": "No staged process or transition; steady-state local radiative balance.",
+        "assumptions_and_approximations": "Ideal opaque diffuse black surfaces with unit emissivity and no reflection or transmission; transparent vacuum gap; uniform surface temperatures maintained by thermostats; infinite length eliminating axial variation; no lateral conduction, no radiation shields, and no exchange with the exterior; the T2 thermostat supplies or removes heat locally at each surface point; radiation from all cavity-facing surfaces is included in the local balance."
+      },
+      "basis": {
+        "target_quantity": "explicit",
+        "system_boundary": "mixed",
+        "state_and_interactions": "mixed",
+        "constraints_and_independent_components": "mixed",
+        "stages_and_transitions": "na",
+        "assumptions_and_approximations": "mixed"
+      },
+      "state": "clear",
+      "note": "明示：两无限长平行圆柱轴线间距 b、内筒外半径 r、外筒内半径 R、r<b<R 且 r+b<R；相向表面为不透明漫射黑体，内筒温度 T1、外筒温度 T2 且均匀；真空间隙；外壁两侧均无辐射屏蔽；截面中 O、C 分别为外、内筒中心，P 在外筒面向腔体的内表面，θ 为 OC 到 OP 的角；稳态；p(θ) 为 T2 恒温器局部供给的功率密度，p>0 为向壁面供热、p<0 为取热；忽略侧向导热与外部换热；Stefan-Boltzmann 常数 σ。推断：内外筒相对表面及其间真空腔组成辐射换热系统，T2 恒温器为环境；外筒凹面与腔内其他外壁部分及内筒交换辐射，局部稳态能量平衡对应 p(θ)。假设：理想黑体无反射和透射、壁温均匀、无限长消除轴向变化、无屏蔽和外部换热、恒温器可逐点局部供热或取热。"
+    },
+    {
+      "id": "R03",
+      "scene_contract": {
+        "target_quantity": "Largest common value d = d_max of the support separation and attachment-chord length for which either string tension can first reach zero from the taut side, maximized over all admissible small initial displacements and velocities with total mechanical energy E0 above stable equilibrium, including modal superpositions; also give the leading term of d_max as E0/(mgR) and E0/(mgL) tend to zero at fixed L/R.",
+        "system_boundary": "The uniform rigid semicircular wire, the sliding bead, and the two light inextensible strings form the system; the fixed supports and Earth's gravity are the environment; use the vertical-plane laboratory frame referenced to the fixed supports and the vertical diameter of the wire.",
+        "state_and_interactions": "The wire forms the lower half of a vertical circle, open upward, with radius R and mass m; the string attachments lie symmetric about its vertical diameter on a horizontal chord of length d; at equilibrium both strings of length L hang vertically and the bead of mass m sits at the lowest point; the bead slides without friction along the wire and passes the massless attachments freely; gravity g acts downward; while taut the strings remain parallel and the wire translates without rotating; the system undergoes small undamped oscillations in the vertical plane with total energy E0 above equilibrium.",
+        "constraints_and_independent_components": "Fixed supports are at the same height and horizontal distance d apart; the attachment chord on the wire also has length d with 0 < d < 2R; string length L, radius R, both masses m, and gravitational acceleration g are fixed; equilibrium strings are vertical and taut; the bead is constrained to the wire with frictionless contact and can pass the attachments; all motion is confined to the vertical plane with no damping; total mechanical energy E0 is fixed; all small initial displacements and velocities with this energy, including superpositions of modes, are allowed; d is varied while L/R is fixed in the asymptotic limit.",
+        "stages_and_transitions": "The system begins from a stable equilibrium perturbed by arbitrary small initial displacements and velocities at total energy E0, then undergoes undamped small oscillations; the transition of interest is the first instant at which either string tension reaches zero from the taut side.",
+        "assumptions_and_approximations": "Ideal thin uniform rigid semicircular wire; light inextensible strings and massless attachments; frictionless point bead constrained to the wire; no damping or external excitation; planar vertical motion; while taut the strings are parallel and the wire translates without rotation; small-amplitude oscillations with E0/(mgR) and E0/(mgL) tending to zero at fixed L/R; all initial conditions with fixed E0 are included."
+      },
+      "basis": {
+        "target_quantity": "explicit",
+        "system_boundary": "mixed",
+        "state_and_interactions": "mixed",
+        "constraints_and_independent_components": "mixed",
+        "stages_and_transitions": "mixed",
+        "assumptions_and_approximations": "mixed"
+      },
+      "state": "clear",
+      "note": "明示：均匀刚性半圆弧半径 R 质量 m，构成开口向上的竖直圆周下半部；两固定支点等高且水平间距 d；两轻不可伸长绳长 L，连接支点与金属丝上关于竖直直径对称的两点，这两点形成长度 d 的水平弦，0<d<2R；平衡时两绳竖直；连接点无质量；绳张紧时保持平行且金属丝平动不转动；质点小球质量 m 沿金属丝无摩擦滑动并可自由越过连接点；平衡时小球在最低点；重力加速度 g；全运动在竖直平面且无阻尼；相对稳定平衡的总机械能为 E0；在所有具有该能量的小初位移和初速度（含模态叠加）中，求允许某绳张力首次从张紧侧到零的最大 d，并给出 L/R 固定、E0/(mgR) 与 E0/(mgL) 趋零时的首项。推断：固定支点与重力为环境，系统按竖直平面运动；平衡几何由 d、R、L 确定，所求张力首次为零是动力学阈值事件。假设：金属丝视为理想细刚性圆弧，绳与连接件无质量，小球为质点，接触无摩擦，无阻尼和外部激励；优化覆盖同一能量 E0 下全部允许小初态（含模态叠加）。"
+    }
+  ],
+  "complete": true,
+  "affirmed": false,
+  "exported_utc": "2026-12-19T14:33:30Z"
+}
